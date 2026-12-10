@@ -32,7 +32,8 @@
     var destino = ok ? to : fallback;
 
     var foi = false;
-    function ir() { if (foi) return; foi = true; location.replace(destino); }
+    var debug = p.get('debug') === '1';
+    function ir() { if (foi || debug) return; foi = true; location.replace(destino); }
 
     gtag('event', 'clique_agencia', {
       agencia: ag,
