@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Cresol | Redirecionando...</title>
+<style>
+  html,body{height:100%;margin:0}
+  body{display:flex;align-items:center;justify-content:center;background:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#555}
+  .box{text-align:center;padding:24px}
+  .dot{width:36px;height:36px;border-radius:50%;border:4px solid #f58220;border-top-color:transparent;margin:0 auto 14px;animation:g .8s linear infinite}
+  @keyframes g{to{transform:rotate(360deg)}}
+  a{color:#f58220}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BY9VPGMNJE"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-BY9VPGMNJE', { send_page_view: false });
+
+  (function () {
+    var p = new URLSearchParams(location.search);
+    var ag = (p.get('ag') || '').slice(0, 80);
+    var tipo = (p.get('tipo') || 'outro').slice(0, 20);
+    var to = p.get('to') || '';
+    var fallback = 'https://sites.google.com/view/cresolminasgerais/agencias';
+
+    // Só redireciona para destinos esperados (WhatsApp, telefone e mapas)
+    var ok = /^(https:\/\/(wa\.me|api\.whatsapp\.com|www\.google\.com\/maps|maps\.google\.com|maps\.app\.goo\.gl|goo\.gl\/maps)[\/?]|tel:)/i.test(to);
+    var destino = ok ? to : fallback;
+
+    var foi = false;
+    function ir() { if (foi) return; foi = true; location.replace(destino); }
+
+    gtag('event', 'clique_agencia', {
+      agencia: ag,
+      tipo: tipo,
+      transport_type: 'beacon',
+      event_callback: ir,
+      event_timeout: 1200
+    });
+    setTimeout(ir, 1500);
+
+    window.__destino = destino;
+  })();
+</script>
+</head>
+<body>
+  <div class="box">
+    <div class="dot"></div>
+    <div>Abrindo...</div>
+    <div style="margin-top:10px;font-size:14px"><a id="link" href="#">Toque aqui se não abrir</a></div>
+  </div>
+  <script>document.getElementById('link').href = window.__destino || '#';</script>
+</body>
+</html>
